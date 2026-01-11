@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Portal - Smart Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Library Management System</h1>
+            <h2>Administrator Portal</h2>
+            <nav>
+                <a href="index.html" class="back-btn">← Back to Role Selection</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Students Section -->
+            <section class="section">
+                <h3>All Students</h3>
+                <button onclick="loadStudents()" class="btn refresh-btn">Refresh Students</button>
+                <div id="loading-students" class="loading" style="display: none;">Loading students...</div>
+                <div id="students-container" class="data-container" style="display: none;"></div>
+                <div id="error-students" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Books Section -->
+            <section class="section">
+                <h3>All Books</h3>
+                <button onclick="loadBooks()" class="btn refresh-btn">Refresh Books</button>
+                <div id="loading-books" class="loading" style="display: none;">Loading books...</div>
+                <div id="books-container" class="data-container" style="display: none;"></div>
+                <div id="error-books" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Issued Records Section -->
+            <section class="section">
+                <h3>All Issued Records</h3>
+                <button onclick="loadIssuedRecords()" class="btn refresh-btn">Refresh Records</button>
+                <div id="loading-records" class="loading" style="display: none;">Loading issued records...</div>
+                <div id="records-container" class="data-container" style="display: none;"></div>
+                <div id="error-records" class="error-message" style="display: none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librarian Portal - Smart Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Library Management System</h1>
+            <h2>Librarian Portal</h2>
+            <nav>
+                <a href="index.html" class="back-btn">← Back to Role Selection</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Borrow Requests Section -->
+            <section class="section">
+                <h3>Borrow Requests</h3>
+                <button onclick="loadBorrowRequests()" class="btn refresh-btn">Refresh Requests</button>
+                <div id="loading-requests" class="loading" style="display: none;">Loading borrow requests...</div>
+                <div id="borrow-requests" class="requests-container" style="display: none;"></div>
+                <div id="error-requests" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Issue Book Section -->
+            <section class="section">
+                <h3>Issue Book</h3>
+                <form id="issue-form" class="form-container">
+                    <div class="form-group">
+                        <label for="issue-student-id">Student ID:</label>
+                        <input type="text" id="issue-student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="issue-book-id">Book ID:</label>
+                        <input type="text" id="issue-book-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="issue-date">Issue Date:</label>
+                        <input type="date" id="issue-date" required>
+                    </div>
+                    <button type="submit" id="issue-btn" class="btn">Issue Book</button>
+                </form>
+                <div id="issue-message" class="message" style="display: none;"></div>
+            </section>
+
+            <!-- Issued Books Section -->
+            <section class="section">
+                <h3>All Issued Books</h3>
+                <button onclick="loadIssuedBooks()" class="btn refresh-btn">Refresh Issued Books</button>
+                <div id="loading-all-issued" class="loading" style="display: none;">Loading issued books...</div>
+                <div id="all-issued-books" class="books-grid" style="display: none;"></div>
+                <div id="error-all-issued" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Return Book Section -->
+            <section class="section">
+                <h3>Process Return</h3>
+                <form id="librarian-return-form" class="form-container">
+                    <div class="form-group">
+                        <label for="return-student-id">Student ID:</label>
+                        <input type="text" id="return-student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-book-id">Book ID:</label>
+                        <input type="text" id="return-book-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-date">Return Date:</label>
+                        <input type="date" id="return-date" required>
+                    </div>
+                    <button type="submit" id="librarian-return-btn" class="btn">Process Return</button>
+                </form>
+                <div id="librarian-return-message" class="message" style="display: none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="librarian.js"></script>
+</body>
+</html>

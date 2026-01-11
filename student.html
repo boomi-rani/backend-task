@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Smart Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Library Management System</h1>
+            <h2>Student Portal</h2>
+            <nav>
+                <a href="index.html" class="back-btn">← Back to Role Selection</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Available Books Section -->
+            <section class="section">
+                <h3>Available Books</h3>
+                <div id="loading-available" class="loading">Loading available books...</div>
+                <div id="available-books" class="books-grid" style="display: none;"></div>
+                <div id="error-available" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Borrowing Details Section -->
+            <section class="section">
+                <h3>Borrowing Rules</h3>
+                <div id="loading-rules" class="loading">Loading borrowing rules...</div>
+                <div id="borrowing-rules" class="rules-container" style="display: none;"></div>
+                <div id="error-rules" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Borrow Request Section -->
+            <section class="section">
+                <h3>Borrow Request</h3>
+                <form id="borrow-form" class="form-container">
+                    <div class="form-group">
+                        <label for="student-id">Student ID:</label>
+                        <input type="text" id="student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-select">Select Book:</label>
+                        <select id="book-select" required>
+                            <option value="">Choose a book...</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="borrow-btn" class="btn">Request Borrow</button>
+                </form>
+                <div id="borrow-message" class="message" style="display: none;"></div>
+            </section>
+
+            <!-- Issued Books Section -->
+            <section class="section">
+                <h3>My Borrowed Books</h3>
+                <div class="form-group">
+                    <label for="student-id-issued">Student ID:</label>
+                    <input type="text" id="student-id-issued" placeholder="Enter your student ID">
+                    <button onclick="loadIssuedBooks()" class="btn">Load My Books</button>
+                </div>
+                <div id="loading-issued" class="loading" style="display: none;">Loading your borrowed books...</div>
+                <div id="issued-books" class="books-grid" style="display: none;"></div>
+                <div id="error-issued" class="error-message" style="display: none;"></div>
+            </section>
+
+            <!-- Return Book Section -->
+            <section class="section">
+                <h3>Return Book</h3>
+                <form id="return-form" class="form-container">
+                    <div class="form-group">
+                        <label for="return-student-id">Student ID:</label>
+                        <input type="text" id="return-student-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-book-select">Select Book to Return:</label>
+                        <select id="return-book-select" required>
+                            <option value="">Choose a book to return...</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="return-btn" class="btn">Return Book</button>
+                </form>
+                <div id="return-message" class="message" style="display: none;"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="student.js"></script>
+</body>
+</html>

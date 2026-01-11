@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Selection - Smart Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Library Management System</h1>
+            <h2>Role Selection</h2>
+        </header>
+        
+        <main class="role-selection">
+            <div class="role-cards">
+                <div class="role-card" onclick="selectRole('student')">
+                    <div class="role-icon">👨‍🎓</div>
+                    <h3>Student</h3>
+                    <p>Browse books, make borrow requests, and manage your borrowed books</p>
+                </div>
+                
+                <div class="role-card" onclick="selectRole('librarian')">
+                    <div class="role-icon">👩‍💼</div>
+                    <h3>Librarian</h3>
+                    <p>Manage borrow requests, issue books, and process returns</p>
+                </div>
+                
+                <div class="role-card" onclick="selectRole('admin')">
+                    <div class="role-icon">👨‍💻</div>
+                    <h3>Administrator</h3>
+                    <p>View all system data including students, books, and records</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function selectRole(role) {
+            window.location.href = `${role}.html`;
+        }
+    </script>
+</body>
+</html>
